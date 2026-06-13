@@ -1,0 +1,22 @@
+set editing-mode vi
+
+$include /etc/inputrc
+"\C-p":history-search-backward
+"\C-n":history-search-forward
+$if mode=vi
+
+    set keymap vi-command
+    Control-l: clear-screen
+
+    set keymap vi-insert
+    Control-l: clear-screen
+
+$endif
+
+set colored-stats on
+set completion-ignore-case on
+set completion-prefix-display-length 3
+set mark-symlinked-directories on
+set show-all-if-ambiguous on
+set show-all-if-unmodified on
+set visible-stats on
