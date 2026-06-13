@@ -1,0 +1,16 @@
+alias vi='nvim'
+alias vim='nvim'
+alias vimdiff='nvim -d'
+
+alias ls='ls --color=auto -F'
+alias ll='ls -al'
+alias la='ls -A'
+alias l='ls -CF'
+
+# hdf5 file browser with fzf
+h5() {
+    local out cmd
+    out=$(h5ls -r "$1") || return $?
+    cmd="(echo -n '$1'; sed -r 's/^([^ ]+).*/\1/' <<< {}) | xargs h5ls -rd"
+    echo "$out" | fzf --reverse --preview "($cmd | head -200)" --bind "ctrl-m:execute($cmd | less)"
+}
