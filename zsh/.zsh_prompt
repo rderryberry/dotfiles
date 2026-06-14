@@ -1,0 +1,60 @@
+#!/bin/zsh
+[[ $- != *i* ]] && return
+
+# Zsh uses %{...%} to wrap zero-width sequences, not \[...\]
+reset="%{$(tput sgr0)%}"
+red="%{$(tput setaf 1)%}"
+green="%{$(tput setaf 2)%}"
+orange="%{$(tput setaf 11)%}"
+violet="%{$(tput setaf 13)%}"
+host_colour="%{$(tput setaf $((1 + 10#$(hostname | sum | awk '{print $1}') % 15)))%}"
+
+symbol=" 𝄞 "
+
+__get_git_branch() {
+    local dir="$PWD" git_dir head meta
+    while [[ "$dir" != "/" ]]; do
+        if [[ -d "$dir/.git" ]]; then
+            git_dir="$dir/.git"
+            break
+        elif [[ -f "$dir/.git" ]]; then
+            read -r head meta < "$dir/.git" || break
+            meta=${meta#gitdir: }
+            [[ -z "$meta" ]] && break
+            [[ "$meta" != /* ]] && meta="$dir/$meta"
+            git_dir="$meta"
+            break
+        fi
+        dir="${dir%/*}"
+        [[ -z "$dir" ]] && dir="/"
+    done
+    [[ -z "$git_dir" || ! -f "$git_dir/HEAD" ]] && return
+    read -r head < "$git_dir/HEAD" || return
+    [[ "$head" == ref:\ refs/heads/* ]] && echo "${head#ref: refs/heads/}" || echo "${head:0:7}"
+}
+
+__refresh_prompt() {
+    local exit_code=$? branch
+
+    # Set terminal title dynamically here so $PWD is current
+    print -Pn "\e]0;%~\a"
+
+    branch=$(__get_git_branch)
+    local git_segment="${branch:+ ${violet}(${branch})${reset}}"
+    local status_colour="$reset"
+    (( exit_code != 0 )) && status_colour="$red"
+
+    PS1="|${green}%n@${host_colour}%m${reset}| ${orange}%~${git_segment}${status_colour}${symbol}${reset}"
+
+    return $exit_code
+}
+
+# Zsh uses precmd hook, not PROMPT_COMMAND
+# But PROMPT_COMMAND is supported in newer zsh (5.8+) via zsh/parameter;
+# precmd is more portable and correct
+precmd() { __refresh_prompt }
+
+# Enable prompt substitution (needed if you ever use $(...) directly in PS1)
+setopt PROMPT_SUBST
+
+__refresh_prompt
