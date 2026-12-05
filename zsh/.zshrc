@@ -101,6 +101,25 @@ export CC=$(xcrun --find clang)
 export CXX=$(xcrun --find clang++)
         
 ################################################################################
+# Available Projects
+################################################################################
+
+# Each ~/.projects/<name>.yaml holds env vars that __tmux_init exports
+# in a tmux session named <name>.
+list-projects () {
+  local f
+  local -a files=(~/.projects/*.yaml(N.))
+  echo "Available projects:\n"
+  if (( ! $#files )); then
+    echo "\t(none)"
+    return
+  fi
+  for f in $files; do
+    echo "\t$f:t:r"
+  done
+}
+
+################################################################################
 # Tmux Initialisation
 ################################################################################
 
