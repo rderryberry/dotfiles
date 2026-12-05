@@ -3,6 +3,10 @@
 # ~/.claude. On a new machine, run bootstrap.sh instead.
 
 set -e
+# Run from the repo root, wherever this is called from: stow takes its packages
+# from the current directory, and the guard below compares against $PWD.
+# $0 is this script; :A makes it absolute, resolving symlinks; :h drops the
+# file name.
 cd "${0:A:h}"
 
 zshrc=~/.zshrc
