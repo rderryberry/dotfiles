@@ -1,6 +1,6 @@
 ---
 name: cr
-description: Review a GitHub pull request with the user as the judge. Researches intent, verifies findings against the checked-out branch, writes a structured report, then drafts the review comments the user picks (in their voice, via /github-voice) and posts them with gh once the user approves the final draft. Use when the user types /cr or asks to review a PR.
+description: Review a GitHub pull request with the user as the judge. Researches intent, verifies findings against the checked-out branch, writes a structured report, then drafts the review comments the user picks (in their voice, via /github-voice) and posts them with gh once the user approves the final draft. Runs only when the user types /cr.
 argument-hint: <PR URL or number>
 disable-model-invocation: true
 ---
