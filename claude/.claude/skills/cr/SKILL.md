@@ -45,7 +45,7 @@ Never switch the user's working tree. Use a throwaway worktree in the session
 scratchpad (or a temp dir):
 
 ```sh
-git fetch origin pull/<n>/head:cr/pr-<n>
+git fetch origin +pull/<n>/head:cr/pr-<n>
 git worktree add <scratch>/cr-pr-<n> cr/pr-<n>
 ```
 
