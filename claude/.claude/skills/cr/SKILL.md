@@ -42,9 +42,11 @@ The workflow has six phases. Do them in order. Stop at each **[USER]** gate.
 ## Phase 2: Check out and verify
 
 Never switch the user's working tree. Use a throwaway worktree in the session
-scratchpad (or a temp dir):
+scratchpad (or a temp dir). Prune first: the fetch is refused while
+`cr/pr-<n>` is checked out in a worktree, even a stale one whose folder is gone.
 
 ```sh
+git worktree prune
 git fetch origin +pull/<n>/head:cr/pr-<n>
 git worktree add <scratch>/cr-pr-<n> cr/pr-<n>
 ```
