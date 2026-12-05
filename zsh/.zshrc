@@ -76,6 +76,7 @@ setopt nosharehistory
 
 ################################################################################################
 
+# ~/.zsh_mamba: create with `mamba shell init --shell zsh --rc-file ~/.zsh_mamba`
 for file in ~/.zsh_mamba; do
     [[ -r "$file" && -f "$file" ]] && source "$file"
 done
