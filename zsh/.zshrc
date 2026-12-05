@@ -80,6 +80,10 @@ for file in ~/.zsh_conda; do
     [[ -r "$file" && -f "$file" ]] && source "$file"
 done
 
+for file in ~/.zsh_mamba; do
+    [[ -r "$file" && -f "$file" ]] && source "$file"
+done
+
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 re-source () {
