@@ -105,6 +105,7 @@ export CXX=$(xcrun --find clang++)
 ################################################################################
 
 list-projects () {
+  local f
   echo "Available projects:\n"
   for f in ~/.projects/*yaml(N.); do
     echo "\t$f:t:r"
