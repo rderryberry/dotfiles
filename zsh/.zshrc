@@ -104,6 +104,8 @@ export CXX=$(xcrun --find clang++)
 # Available Projects
 ################################################################################
 
+# Each ~/.projects/<name>.yaml holds env vars that __tmux_init exports
+# in a tmux session named <name>.
 list-projects () {
   local f
   local -a files=(~/.projects/*.yaml(N.))
