@@ -130,7 +130,11 @@ Use the `/github-voice` skill for all wording. Read its `SKILL.md` and follow it
   diff** (right side for added lines). If the best anchor is outside the diff,
   move it to the nearest changed line or into the review body.
 - Add a ```suggestion``` block when the fix fits entirely in the
-  commented lines. Otherwise describe the fix in prose.
+  commented lines. Otherwise describe the fix in prose. Suggestions
+  must not overlap: if two findings change the same line, move one
+  suggestion to a neighbouring line or make it prose. A suggestion
+  cannot reach lines outside the diff hunk, so ask for those changes
+  in prose, giving the line numbers.
 - The review body is empty unless there are points that apply across the PR
   (for example, "function names should be verbs").
 - Never put research caveats, severity emoji, or report jargon in comments.

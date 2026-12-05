@@ -34,7 +34,7 @@ review with one API call.
      `COMMENT` when the PR author is the viewer.
    - `line` / `start_line` are file line numbers on the given side, and must
      fall inside a diff hunk. A suggestion block replaces exactly the lines from
-     `start_line` to `line`.
+     `start_line` to `line`, and no two suggestions may cover the same line.
    - `commit_id` must be the current head. Re-fetch `headRefOid` just before
      posting. If it changed since the review, tell the user and re-check that
      each anchor still points at the same code.
