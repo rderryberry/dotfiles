@@ -76,7 +76,8 @@ setopt nosharehistory
 
 ################################################################################################
 
-for file in ~/.zsh_conda; do
+# ~/.zsh_mamba: create with `mamba shell init --shell zsh --rc-file ~/.zsh_mamba`
+for file in ~/.zsh_mamba; do
     [[ -r "$file" && -f "$file" ]] && source "$file"
 done
 
@@ -142,11 +143,11 @@ __tmux_init () {
       else
         conda_venv="$CONDA_NAME"
       fi
-      echo "\tActivating conda environment: $conda_venv"
-      conda activate $conda_venv
+      echo "\tActivating mamba environment: $conda_venv"
+      mamba activate $conda_venv
     else
-      echo "\tActivating conda environment: work (default)\n"
-      conda activate work
+      echo "\tActivating mamba environment: work (default)\n"
+      mamba activate work
     fi
 
     if [[ -n "$SQL_USER" ]]; then
@@ -159,8 +160,8 @@ __tmux_init () {
 
   else
   	echo "\tNot in tmux session\n"
-    echo "\tActivating conda environment: work (default)\n"
-    conda activate work
+    echo "\tActivating mamba environment: work (default)\n"
+    mamba activate work
   fi
 }
 
