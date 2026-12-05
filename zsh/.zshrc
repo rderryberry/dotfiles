@@ -124,10 +124,10 @@ __tmux_init () {
       else
         conda_venv="$CONDA_NAME"
       fi
-      echo "\tActivating conda environment: $conda_venv"
+      echo "\tActivating mamba environment: $conda_venv"
       mamba activate $conda_venv
     else
-      echo "\tActivating conda environment: work (default)\n"
+      echo "\tActivating mamba environment: work (default)\n"
       mamba activate work
     fi
 
@@ -141,7 +141,7 @@ __tmux_init () {
 
   else
   	echo "\tNot in tmux session\n"
-    echo "\tActivating conda environment: work (default)\n"
+    echo "\tActivating mamba environment: work (default)\n"
     mamba activate work
   fi
 }
