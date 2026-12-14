@@ -22,3 +22,19 @@ end
 vim.keymap.set("n", "<Leader>oh", function() cpp_toggle(".h") end)
 vim.keymap.set("n", "<Leader>oc", function() cpp_toggle(".cpp") end)
 vim.keymap.set("n", "<Leader>oi", function() cpp_toggle("_impl.h") end)
+
+-- cppreference docs via cppman (installed separately, see README)
+vim.api.nvim_create_user_command("Cppman", function(opts)
+    local word = opts.args ~= "" and opts.args or vim.fn.expand("<cword>")
+    vim.cmd.vsplit()
+    vim.cmd.terminal("cppman " .. vim.fn.shellescape(word))
+    vim.cmd.startinsert()
+end, { nargs = "?", desc = "Open the cppreference page for a word in a split" })
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "cpp",
+    callback = function()
+        vim.keymap.set("n", "<Leader>k", "<cmd>Cppman<CR>",
+            { buffer = true, desc = "cppreference for word under cursor" })
+    end,
+})
