@@ -34,8 +34,8 @@ brew bundle
 
 Install these separately:
 
-- [oh-my-zsh](https://ohmyz.sh), in `~/.oh-my-zsh`. Use its `--keep-zshrc`
-  option, or delete the `~/.zshrc` it creates, which would block `bootstrap.sh`.
+- [oh-my-zsh](https://ohmyz.sh), in `~/.oh-my-zsh`. Delete the `~/.zshrc` it
+  creates, which would block `bootstrap.sh`.
 - [Miniforge](https://github.com/conda-forge/miniforge), for `mamba`. Then run
   `mamba shell init --shell zsh --rc-file ~/.zsh_mamba`, and create an
   environment named `work`, which new shells activate by default.
