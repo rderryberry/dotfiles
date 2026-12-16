@@ -9,10 +9,11 @@ package into `$HOME` (and `nvim` into `~/.config/nvim`).
 ## The `claude` package
 
 `claude` holds Claude Code skills, linked into `~/.claude/skills/`, and the global
-instructions in `~/.claude/CLAUDE.md`. It is stowed with `--no-folding`, so stow creates real directories and links each file on its
-own. Without it, stow folds any directory that doesn't exist yet into a single
-symlink into this repo. On a new machine that would be all of `~/.claude`, and
-Claude Code's credentials and session transcripts would end up here as untracked
+instructions in `~/.claude/CLAUDE.md`. It is stowed with `--no-folding`, so stow
+creates real directories and links each file on its own. Without it, stow folds
+any directory that doesn't exist yet into a single symlink into this repo. On a
+new machine that would be all of `~/.claude`, and Claude Code's credentials and
+session transcripts would end up here as untracked
 files.
 
 The trade-off is that new files aren't picked up automatically. Edits to a file
