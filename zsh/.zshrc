@@ -81,8 +81,6 @@ for file in ~/.zsh_mamba; do
     [[ -r "$file" && -f "$file" ]] && source "$file"
 done
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-
 re-source () {
   cur_dir=$(pwd)
 	echo "Re-sourcing zshrc from $cur_dir...\n"
