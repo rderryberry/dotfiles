@@ -97,6 +97,9 @@ alias nproc="sysctl -n hw.logicalcpu"
 # Environment Variables
 ################################################################################
 
+# ripgrep only reads its config file when this is set
+export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
+
 # System CXX compilers
 export CC=$(xcrun --find clang)
 export CXX=$(xcrun --find clang++)
