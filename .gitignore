@@ -3,4 +3,5 @@ nvim/undo
 /.claude/
 claude/.claude/*
 !claude/.claude/skills/
+!claude/.claude/CLAUDE.md
 *history.sqlite
