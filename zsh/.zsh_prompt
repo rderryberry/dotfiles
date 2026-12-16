@@ -34,13 +34,18 @@ __get_git_branch() {
 }
 
 __refresh_prompt() {
-    local exit_code=$? branch
+    local exit_code=$?
 
     # Set terminal title dynamically here so $PWD is current
     print -Pn "\e]0;%~\a"
 
-    branch=$(__get_git_branch)
-    local git_segment="${branch:+ ${violet}(${branch})${reset}}"
+    # PROMPT_SUBST evaluates $(...) in PS1, and branch names may contain it. Put
+    # only a reference to the branch in PS1, so that its value is never evaluated.
+    # Doubling % stops it being read as a prompt escape.
+    __prompt_branch=$(__get_git_branch)
+    __prompt_branch=${__prompt_branch//\%/%%}
+    local git_segment=""
+    [[ -n $__prompt_branch ]] && git_segment=" ${violet}(\$__prompt_branch)${reset}"
     local status_colour="$reset"
     (( exit_code != 0 )) && status_colour="$red"
 
@@ -54,7 +59,7 @@ __refresh_prompt() {
 # precmd is more portable and correct
 precmd() { __refresh_prompt }
 
-# Enable prompt substitution (needed if you ever use $(...) directly in PS1)
+# Enable prompt substitution (needed for $__prompt_branch in PS1)
 setopt PROMPT_SUBST
 
 __refresh_prompt
