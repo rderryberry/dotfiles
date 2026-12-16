@@ -1,10 +1,10 @@
 #!/bin/zsh
-# Re-stow the claude package, so that files added to a skill are linked into
-# ~/.claude. On a new machine, run bootstrap.sh instead.
+# Re-stow every package, so that files added to or removed from the repo are
+# linked or unlinked. On a new machine, run bootstrap.sh instead.
 
 set -e
-# Run from the repo root, wherever this is called from: stow takes its packages
-# from the current directory, and the guard below compares against $PWD.
+# Run from the repo root, wherever this is called from: the guard below compares
+# against $PWD.
 # $0 is this script; :A makes it absolute, resolving symlinks; :h drops the
 # file name.
 cd "${0:A:h}"
@@ -16,4 +16,4 @@ if [[ ! -L $zshrc || ${zshrc:A} != "$PWD"/* ]]; then
   exit 1
 fi
 
-stow -R --no-folding claude -t "$HOME"
+./bootstrap.sh

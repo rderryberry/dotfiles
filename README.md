@@ -7,6 +7,9 @@ On a new machine, install the [external tools](#external-tools), then run
 `./bootstrap.sh`. It stows each package into `$HOME` (and `nvim` into
 `~/.config/nvim`).
 
+After pulling changes, run `./update.sh` to link new files and remove links to
+deleted ones.
+
 ## The `claude` package
 
 `claude` holds Claude Code skills, linked into `~/.claude/skills/`, and the global
@@ -20,8 +23,8 @@ files.
 The trade-off is that new files aren't picked up automatically. Edits to a file
 that is already linked show up straight away, but a new file in a skill, or a new
 skill, only shows up in `~/.claude` after running `./update.sh`, which re-stows
-the package. `update.sh` refuses to run on a new machine (when `~/.zshrc` isn't
-already stowed from this repo) and points you to `bootstrap.sh`.
+every package. `update.sh` refuses to run on a new machine (when `~/.zshrc`
+isn't already stowed from this repo) and points you to `bootstrap.sh`.
 
 ## External tools
 
