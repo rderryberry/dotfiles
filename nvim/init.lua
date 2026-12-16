@@ -44,6 +44,9 @@ require("lazy").setup {
         -- NVIM LSP + Goodies
         "neovim/nvim-lspconfig",
 
+        -- Parsers, which folding relies on
+        { "nvim-treesitter/nvim-treesitter", branch = "main", lazy = false, build = ":TSUpdate" },
+
         -- Learn
         "folke/which-key.nvim",
 
