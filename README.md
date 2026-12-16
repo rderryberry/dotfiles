@@ -4,7 +4,8 @@ Personal dotfile setup
 ## Setup
 
 On a new machine, install the [external tools](#external-tools), then run
-`./bootstrap.sh` from the repo root. It stows each package into `$HOME` (and `nvim` into `~/.config/nvim`).
+`./bootstrap.sh`. It stows each package into `$HOME` (and `nvim` into
+`~/.config/nvim`).
 
 ## The `claude` package
 
