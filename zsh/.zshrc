@@ -62,14 +62,10 @@ else
 fi
 
 # Custom aliases
-for file in ~/.zsh_aliases; do
-    [[ -r "$file" && -f "$file" ]] && source "$file"
-done
+[[ -r ~/.zsh_aliases ]] && source ~/.zsh_aliases
 
 # Custom prompt
-for file in ~/.zsh_prompt; do
-    [[ -r "$file" && -f "$file" ]] && source "$file"
-done
+[[ -r ~/.zsh_prompt ]] && source ~/.zsh_prompt
 
 setopt noincappendhistory
 setopt nosharehistory
@@ -77,9 +73,7 @@ setopt nosharehistory
 ################################################################################################
 
 # ~/.zsh_mamba: create with `mamba shell init --shell zsh --rc-file ~/.zsh_mamba`
-for file in ~/.zsh_mamba; do
-    [[ -r "$file" && -f "$file" ]] && source "$file"
-done
+[[ -r ~/.zsh_mamba ]] && source ~/.zsh_mamba
 
 re-source () {
   cur_dir=$(pwd)
@@ -168,6 +162,4 @@ __tmux_init () {
 
 __tmux_init
 
-for file in ~/.zsh_paths; do
-    [[ -r "$file" && -f "$file" ]] && source "$file"
-done
+[[ -r ~/.zsh_paths ]] && source ~/.zsh_paths
