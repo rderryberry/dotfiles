@@ -62,14 +62,10 @@ else
 fi
 
 # Custom aliases
-for file in ~/.zsh_aliases; do
-    [[ -r "$file" && -f "$file" ]] && source "$file"
-done
+[[ -r ~/.zsh_aliases ]] && source ~/.zsh_aliases
 
 # Custom prompt
-for file in ~/.zsh_prompt; do
-    [[ -r "$file" && -f "$file" ]] && source "$file"
-done
+[[ -r ~/.zsh_prompt ]] && source ~/.zsh_prompt
 
 setopt noincappendhistory
 setopt nosharehistory
@@ -77,9 +73,7 @@ setopt nosharehistory
 ################################################################################################
 
 # ~/.zsh_mamba: create with `mamba shell init --shell zsh --rc-file ~/.zsh_mamba`
-for file in ~/.zsh_mamba; do
-    [[ -r "$file" && -f "$file" ]] && source "$file"
-done
+[[ -r ~/.zsh_mamba ]] && source ~/.zsh_mamba
 
 re-source () {
   cur_dir=$(pwd)
@@ -121,53 +115,7 @@ list-projects () {
   done
 }
 
-################################################################################
-# Tmux Initialisation
-################################################################################
+# Tmux initialisation
+[[ -r ~/.zsh_tmux ]] && source ~/.zsh_tmux
 
-__tmux_init () {
-	echo "Running tmux initialisation check...\n"
-  if [ -n "${TMUX}" ]; then
-  	tmux_session=$(tmux list-panes -F '#{session_name}' | head -n1)
-		echo "\tIn tmux session: $tmux_session"
-
-    PROJECT_YAML=~/.projects/$tmux_session.yaml
-    if [[ -f "$PROJECT_YAML" ]]; then
-      while IFS= read -r line; do
-        export "$line"
-      done < <(yq eval 'to_entries | .[] | .key + "=" + .value' $PROJECT_YAML)
-    fi
-
-    if [[ -n "$CONDA_NAME" ]]; then
-      if [[ -n "$CONDA_VERSION" ]]; then
-        conda_venv="$CONDA_NAME.$CONDA_VERSION"
-      else
-        conda_venv="$CONDA_NAME"
-      fi
-      echo "\tActivating mamba environment: $conda_venv"
-      mamba activate $conda_venv
-    else
-      echo "\tActivating mamba environment: work (default)\n"
-      mamba activate work
-    fi
-
-    if [[ -n "$SQL_USER" ]]; then
-      echo "\tSQL User: $SQL_USER\n"
-    fi
-
-    if [[ -n "$PYTHONPATH" ]]; then
-      echo "\tSet PYTHONPATH=$PYTHONPATH\n"
-    fi
-
-  else
-  	echo "\tNot in tmux session\n"
-    echo "\tActivating mamba environment: work (default)\n"
-    mamba activate work
-  fi
-}
-
-__tmux_init
-
-for file in ~/.zsh_paths; do
-    [[ -r "$file" && -f "$file" ]] && source "$file"
-done
+[[ -r ~/.zsh_paths ]] && source ~/.zsh_paths
