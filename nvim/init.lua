@@ -23,6 +23,10 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
         vim.fn.getchar()
         os.exit(1)
     end
+    -- Use the locked version, or lazy.nvim rewrites its own lockfile entry
+    local lockfile = vim.fn.stdpath("config") .. "/lazy-lock.json"
+    local lock = vim.json.decode(table.concat(vim.fn.readfile(lockfile), "\n"))
+    vim.fn.system({ "git", "-C", lazypath, "checkout", lock["lazy.nvim"].commit })
 end
 vim.opt.rtp:prepend(lazypath)
 
