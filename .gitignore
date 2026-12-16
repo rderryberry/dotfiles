@@ -1,5 +1,3 @@
-nvim/lazy-lock.json
-nvim/undo
 /.claude/
 claude/.claude/*
 !claude/.claude/skills/

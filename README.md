@@ -3,8 +3,9 @@ Personal dotfile setup
 
 ## Setup
 
-On a new machine, run `./bootstrap.sh` from the repo root. It stows each
-package into `$HOME` (and `nvim` into `~/.config/nvim`).
+On a new machine, install the [external tools](#external-tools), then run
+`./bootstrap.sh`. It stows each package into `$HOME` (and `nvim` into
+`~/.config/nvim`).
 
 ## The `claude` package
 
@@ -24,15 +25,31 @@ already stowed from this repo) and points you to `bootstrap.sh`.
 
 ## External tools
 
-Some config here relies on tools that aren't installed by `bootstrap.sh`:
+`bootstrap.sh` doesn't install the tools this config relies on. Install most of
+them with [Homebrew](https://brew.sh), from the repo root:
 
-- [cppman](https://github.com/aitjcize/cppman), for the `:Cppman` command and
-  `<Leader>k` in C++ buffers in Neovim, which open the cppreference.com page for
-  a name (default: the word under the cursor) in a split. Install it and point
-  it at cppreference with:
+```sh
+brew bundle
+```
 
-  ```sh
-  brew install cppman
-  cppman -s cppreference.com
-  cppman -c   # optional: cache every page for offline use (slow)
-  ```
+Install these separately:
+
+- [oh-my-zsh](https://ohmyz.sh), in `~/.oh-my-zsh`. Delete the `~/.zshrc` it
+  creates, which would block `bootstrap.sh`.
+- [Miniforge](https://github.com/conda-forge/miniforge), for `mamba`. Then run
+  `mamba shell init --shell zsh --rc-file ~/.zsh_mamba`, and create an
+  environment named `work`, which new shells activate by default.
+- [ruff](https://docs.astral.sh/ruff/), in each environment you edit Python in:
+  `mamba install -c conda-forge ruff`.
+- `clangd`, which comes with the Xcode command line tools
+  (`xcode-select --install`).
+
+[cppman](https://github.com/aitjcize/cppman) is used by the `:Cppman` command and
+`<Leader>k` in C++ buffers in Neovim, which open the cppreference.com page for a
+name (default: the word under the cursor) in a split. Point it at cppreference
+with:
+
+```sh
+cppman -s cppreference.com
+cppman -c   # optional: cache every page for offline use (slow)
+```

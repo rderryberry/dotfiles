@@ -23,7 +23,7 @@ vim.keymap.set("n", "<Leader>oh", function() cpp_toggle(".h") end)
 vim.keymap.set("n", "<Leader>oc", function() cpp_toggle(".cpp") end)
 vim.keymap.set("n", "<Leader>oi", function() cpp_toggle("_impl.h") end)
 
--- cppreference docs via cppman (installed separately, see README)
+-- cppreference docs via cppman (installed by the Brewfile, see README)
 vim.api.nvim_create_user_command("Cppman", function(opts)
     local word = opts.args ~= "" and opts.args or vim.fn.expand("<cword>")
     vim.cmd.vsplit()
