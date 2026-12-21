@@ -2,6 +2,4 @@
 claude/.claude/*
 !claude/.claude/skills/
 !claude/.claude/CLAUDE.md
-# Quotes review comments that may come from private repos; this repo is public
-claude/.claude/skills/github-voice/corrections.md
 *history.sqlite
