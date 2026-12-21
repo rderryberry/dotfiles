@@ -67,13 +67,18 @@ outrank examples; examples show the register.
 
 ## Learning from corrections
 
+**`corrections.md` is deliberately not tracked in git. Never commit it.** The
+dotfiles repo is public, and log entries name the repo and PR and quote review
+comments, which may come from private projects. The log therefore stays on the
+machine it was written on. This file is public, so rules promoted into it must
+be general, with no private repo names, code or quotes.
+
 When the user rewords a draft, or says what was wrong with it:
 
 1. Apply their change.
-2. Add an entry to `corrections.md` in this skill's directory (resolve the
-   symlink; it lives in the user's dotfiles repo) using the format at the top of
-   that file: date, what you drafted, what the user wanted, and the general
-   pattern in one line.
+2. Add an entry to `corrections.md`, next to the real `SKILL.md` (resolve the
+   symlink; it lives in the user's dotfiles repo), using the format below.
+   Create the file if it doesn't exist.
    **Don't log** one-off factual fixes (wrong line, wrong name) or wording
    changes specific to that one comment. Log only changes that show a
    preference.
@@ -84,6 +89,18 @@ When the user rewords a draft, or says what was wrong with it:
    - Edit this file **only after the user approves**. Then mark those log
      entries `promoted → <rule>`.
 4. Mention it in one line ("Logged a voice correction.") and carry on.
+
+Log format, newest entry at the bottom:
+
+```
+## YYYY-MM-DD · <repo#PR>
+- Drafted: <the draft text>
+- Wanted: <what the user changed it to, or what they said>
+- Pattern: <the general preference, in one line>
+- Status: open
+```
+
+Status is `open`, `promoted → <rule>`, or `rejected`.
 
 When the user asks to review the log, or roughly once a month when the log has
 10 or more unpromoted entries, group the unpromoted entries into patterns and
