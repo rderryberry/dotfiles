@@ -15,7 +15,17 @@ __tmux_init () {
       done < <(yq eval 'to_entries | .[] | .key + "=" + .value' $PROJECT_YAML)
     fi
 
-    if [[ -n "$CONDA_NAME" ]]; then
+    # Only from the home directory, so that splits still open where the current pane is
+    if [[ -n "$PROJECT_DIR" && "$PWD" == "$HOME" ]]; then
+      cd "$PROJECT_DIR"
+    fi
+
+    if [[ -n "$VENV_DIR" ]]; then
+      # Not conda: Poetry would install into an active conda environment
+      while (( ${CONDA_SHLVL:-0} > 0 )); do mamba deactivate || break; done
+      echo "\tActivating virtual environment: $VENV_DIR"
+      source "$VENV_DIR/bin/activate"
+    elif [[ -n "$CONDA_NAME" ]]; then
       if [[ -n "$CONDA_VERSION" ]]; then
         conda_venv="$CONDA_NAME.$CONDA_VERSION"
       else
