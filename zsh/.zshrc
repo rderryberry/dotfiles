@@ -118,4 +118,9 @@ list-projects () {
 # Tmux initialisation
 [[ -r ~/.zsh_tmux ]] && source ~/.zsh_tmux
 
+# ~/.zsh_paths: this machine's folders, such as GIT_REPO_DIR. Not in the repo; see README.md.
 [[ -r ~/.zsh_paths ]] && source ~/.zsh_paths
+
+# Sandboxed coding agents: jail-claude, jail-codex, jail-box
+[[ -n $GIT_REPO_DIR && -r $GIT_REPO_DIR/AgentJail/agentjail.zsh ]] &&
+  source $GIT_REPO_DIR/AgentJail/agentjail.zsh
