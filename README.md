@@ -10,6 +10,18 @@ On a new machine, install the [external tools](#external-tools), then run
 After pulling changes, run `./update.sh` to link new files and remove links to
 deleted ones.
 
+## Folders on this machine
+
+`.zshrc` loads `~/.zsh_paths` if it exists. That file isn't in this repo, so the
+location of your folders stays private. Create it on each machine, with at least:
+
+```sh
+export GIT_REPO_DIR=...  # the folder that holds your Git repos
+export DOTFILES_DIR=...  # this repo
+```
+
+The `jail-*` commands need them. Without `GIT_REPO_DIR`, they aren't defined.
+
 ## The `claude` package
 
 `claude` holds Claude Code skills, linked into `~/.claude/skills/`, and the global
