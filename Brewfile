@@ -1,4 +1,5 @@
 brew "cppman"
+brew "eugene1g/safehouse/agent-safehouse", trusted: true # sandbox for the jail-* commands from AgentJail
 brew "fzf"
 brew "gh"
 brew "hdf5" # h5ls, for the h5 shell function
